@@ -518,3 +518,20 @@ img[src^="tecnica-pattern"],img[src^="perm-evoluzione"]{display:block;width:100%
 .dustg img,.dustg video{aspect-ratio:3/2!important;height:auto!important;object-fit:cover!important}
 .dustg figure{min-width:0}
 .rail{position:relative}
+
+/* WhatsApp flottante: cerchio verde pieno, icona bianca, anello che pulsa */
+.dkb.wa .wic{background:linear-gradient(180deg,#2BE070,#1FBE5B)!important;box-shadow:0 6px 14px rgba(0,0,0,.28),0 0 0 3px rgba(255,255,255,.9)!important}
+.dkb.wa .wic::after{display:none!important}
+.dkb.wa .wic svg{fill:#fff!important;filter:none!important;width:36px;height:36px}
+.dkb.wa .wic::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #25D366;opacity:0;pointer-events:none;animation:wapulse 2.6s ease-out infinite}
+@keyframes wapulse{0%{transform:scale(1);opacity:.85}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+@media(min-width:861px){.dkb.wa .wic svg{width:40px;height:40px}}
+/* Bagliore ogni tanto sui pulsanti pieni scelti */
+.btn.sh{position:relative;overflow:hidden}
+.btn.sh::after{content:"";position:absolute;top:-30%;left:-70%;width:38%;height:160%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));transform:skewX(-20deg);pointer-events:none;animation:btnsh 5.5s ease-in-out infinite}
+.btn.sh:nth-of-type(2n)::after{animation-delay:2.2s}
+@keyframes btnsh{0%,58%{left:-70%}100%{left:135%}}
+@media(prefers-reduced-motion:reduce){.dkb.wa .wic::before{animation:none;opacity:0}.btn.sh::after{animation:none;display:none}}
+.dkb.tel .wic{background:linear-gradient(180deg,#2A2B2E,#141415)!important;box-shadow:0 6px 14px rgba(0,0,0,.28),0 0 0 3px rgba(255,255,255,.9)!important}
+.dkb.tel .wic::after{display:none!important}
+.dkb.tel .wic svg{filter:none!important}
