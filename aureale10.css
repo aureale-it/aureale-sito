@@ -537,4 +537,4 @@ img[src^="tecnica-pattern"],img[src^="perm-evoluzione"]{display:block;width:100%
 .dkb.tel .wic svg{filter:none!important}
 
 /* menu da smartphone: scorre quando le voci superano l'altezza dello schermo */
-@media(max-width:860px){.mt:checked~nav{flex-wrap:nowrap;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:1.4rem}}
+@media(max-width:860px){.mt:checked~nav{flex-wrap:nowrap;max-height:calc(100vh - 150px);max-height:calc(100svh - 100px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:7rem}}
