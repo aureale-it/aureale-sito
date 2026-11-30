@@ -200,3 +200,25 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
+
+/* Menu da smartphone: altezza calcolata sullo schermo reale (anche nei browser dentro Facebook e Instagram), così si scorre fino all'ultima voce */
+(function () {
+  function fit() {
+    try {
+      var c = document.getElementById("mt"), n = document.querySelector("header nav");
+      if (!c || !n) return;
+      if (!c.checked || window.innerWidth > 860) { n.style.maxHeight = ""; return; }
+      var h = window.innerHeight - n.getBoundingClientRect().top - 8;
+      n.style.maxHeight = Math.max(200, h) + "px";
+      n.style.overflowY = "auto";
+    } catch (e) {}
+  }
+  function init() {
+    var c = document.getElementById("mt");
+    if (!c) return;
+    c.addEventListener("change", function () { fit(); setTimeout(fit, 120); });
+    window.addEventListener("resize", fit);
+    window.addEventListener("orientationchange", fit);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
