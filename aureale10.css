@@ -535,3 +535,6 @@ img[src^="tecnica-pattern"],img[src^="perm-evoluzione"]{display:block;width:100%
 .dkb.tel .wic{background:linear-gradient(180deg,#2A2B2E,#141415)!important;box-shadow:0 6px 14px rgba(0,0,0,.28),0 0 0 3px rgba(255,255,255,.9)!important}
 .dkb.tel .wic::after{display:none!important}
 .dkb.tel .wic svg{filter:none!important}
+
+/* menu da smartphone: scorre quando le voci superano l'altezza dello schermo */
+@media(max-width:860px){.mt:checked~nav{flex-wrap:nowrap;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:1.4rem}}
