@@ -86,7 +86,7 @@
     var fab = el("button", { id: "wac-fab", type: "button", "class": "dkb wa", "aria-label": "Scrivimi su WhatsApp: risposte rapide e contatto diretto", "aria-expanded": "false", "aria-controls": "wac-p" }, '<span class="wic">' + WAIC + '</span><span class="cap">Scrivimi</span>');
     var panel = el("div", { id: "wac-p", role: "dialog", "aria-label": "Simona, tricopigmentazione a Roma: risposte rapide e WhatsApp", hidden: "" });
     panel.innerHTML =
-      '<div id="wac-h"><img src="logo-v.png" alt="" width="34" height="43"><div><b>Simona</b><small>Tricopigmentazione a Roma</small></div><button id="wac-x" type="button" aria-label="Chiudi">&times;</button></div>' +
+      '<div id="wac-h"><img src="logo-a.png" alt="" width="34" height="17"><div><b>Simona</b><small>Tricopigmentazione a Roma</small></div><button id="wac-x" type="button" aria-label="Chiudi">&times;</button></div>' +
       '<div id="wac-m" role="log" aria-live="polite"></div>' +
       '<div id="wac-f"><small>Chat automatica con le risposte più comuni. Su WhatsApp ti rispondo io, personalmente.</small></div>';
     box.appendChild(panel); box.appendChild(tip); box.appendChild(fab);
