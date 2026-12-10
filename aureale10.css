@@ -540,3 +540,5 @@ img[src^="tecnica-pattern"],img[src^="perm-evoluzione"]{display:block;width:100%
 @media(max-width:860px){.mt:checked~nav{flex-wrap:nowrap;max-height:calc(100vh - 150px);max-height:calc(100svh - 100px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:7rem}}
 
 .fsl{display:inline-flex;align-items:center;gap:.35rem;vertical-align:middle;margin:.15rem 0}.fsl svg{flex:none;color:#D4B070}
+
+/*navfull*/@media(min-width:901px){header .bar nav{flex:1 1 100%;justify-content:space-between;gap:.6rem}}
