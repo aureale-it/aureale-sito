@@ -177,7 +177,7 @@
           { transform: T(0, 0, 1, 0), offset: 1 }
         ], { duration: 3400, fill: "backwards" });
         a.onfinish = function () { showTip(250); };
-      }, 2100);
+      }, (window.__xmas ? 8600 : 2100));
     } else { showTip(3000); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
