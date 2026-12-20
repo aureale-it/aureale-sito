@@ -220,6 +220,34 @@
   }
 
 
+
+  /* ---------- link con #ancora: arrivare davvero alla sezione (es. Contatti) ---------- */
+  (function () {
+    var active = false, stopT;
+    function target() {
+      var h = location.hash; if (!h || h.length < 2) return null;
+      try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; }
+    }
+    function vai() {
+      var el = target(); if (!el) return;
+      var hd = document.querySelector("header"), off = hd ? hd.getBoundingClientRect().height : 0;
+      var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - off - 6;
+      var de = document.documentElement, p = de.style.scrollBehavior; de.style.scrollBehavior = "auto";
+      window.scrollTo(0, Math.max(0, y)); de.style.scrollBehavior = p;
+    }
+    function stop() { active = false; clearTimeout(stopT); }
+    function start() {
+      if (!target()) return;
+      active = true; clearTimeout(stopT); stopT = setTimeout(stop, 5000);
+      document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; });
+      vai();
+    }
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+    document.addEventListener("load", function () { if (active) vai(); }, true);
+    window.addEventListener("load", function () { if (active) { vai(); setTimeout(function () { if (active) vai(); }, 700); setTimeout(function () { if (active) vai(); }, 1800); } });
+    window.addEventListener("hashchange", start);
+    start();
+  })();
   /* ---------- ordine icone social: Instagram, Facebook, YouTube, TikTok ---------- */
   function ordinaSocial() {
     document.querySelectorAll(".sbg").forEach(function (g) {
